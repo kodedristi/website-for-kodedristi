@@ -5,7 +5,14 @@ import { ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
 import { PageHero } from "@/components/ui/page-hero";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
-import { getArticle, getArticles } from "@/lib/content/resolvers";
+import { getArticle, getArticles, getSiteSettings } from "@/lib/content/resolvers";
+import {
+  ArticleComments,
+  EngagementInline,
+  EngagementProvider,
+  EngagementRail,
+  type SocialLink,
+} from "@/components/insights/article-engagement";
 import { buildDetailMetadata, SITE_URL } from "@/lib/content/seo";
 import { ArticleJsonLd, BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { findAuthor } from "@/lib/content/authors";
@@ -67,6 +74,15 @@ export default async function ArticleDetailPage({
     .slice(0, 3);
   const next = related[0];
 
+  // Follow links come from Site settings (the same ones the footer shows).
+  const settings = await getSiteSettings();
+  const socials: SocialLink[] = [
+    { href: settings.facebook, label: "Facebook" },
+    { href: settings.instagram, label: "Instagram" },
+    { href: settings.tiktok, label: "TikTok" },
+    { href: settings.linkedin, label: "LinkedIn" },
+  ].filter((s): s is SocialLink => Boolean(s.href && s.href.trim()));
+
   return (
     <>
       <ArticleJsonLd
@@ -109,7 +125,11 @@ export default async function ArticleDetailPage({
       </PageHero>
 
       <section className="section">
-        <Container className="grid items-start gap-10 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-14">
+        {/* From xl a third column holds the like / comment / follow bar. The
+            three columns are centred as a group so the bar sits against the
+            article instead of at the far edge of a wide screen. */}
+        <Container className="grid items-start gap-10 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-14 xl:grid-cols-[260px_minmax(0,48rem)_72px] xl:justify-center">
+          <EngagementProvider slug={article.slug}>
           {/* Left column: where you are in this article, and the other topics.
               Sticky on desktop; on a phone it follows the article. */}
           <aside
@@ -192,6 +212,9 @@ export default async function ArticleDetailPage({
 
             <ArticleBody body={article.body} showContents={false} />
 
+            <EngagementInline socials={socials} />
+            <ArticleComments />
+
             <div className="card flex flex-col items-start gap-4 p-7 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-lg font-semibold text-text-primary">Have a project in mind?</p>
@@ -217,6 +240,13 @@ export default async function ArticleDetailPage({
               </Button>
             </div>
           </article>
+
+          {/* Stretched to the row's height so the bar can stay in view (sticky)
+              while the article scrolls past. */}
+          <div className="order-3 hidden self-stretch xl:block">
+            <EngagementRail socials={socials} />
+          </div>
+          </EngagementProvider>
         </Container>
       </section>
 

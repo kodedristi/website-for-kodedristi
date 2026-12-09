@@ -23,6 +23,7 @@ import {
   SearchVisualIcon,
   Settings02Icon,
   ChartUpIcon,
+  Message01Icon,
 } from "hugeicons-react";
 import { LogoutButton } from "@/components/admin/logout-button";
 import type { AdminNavGroup } from "@/lib/content/schemas";
@@ -75,6 +76,7 @@ const NAV_SECTIONS: { heading: string; links: Omit<NavLinkSpec, "badge">[] }[] =
     heading: "Inbox",
     links: [
       { href: "/admin/submissions", label: "Submissions", icon: InboxUnreadIcon, exact: false },
+      { href: "/admin/comments", label: "Blog comments", icon: Message01Icon, exact: false },
       { href: "/admin/users", label: "Users", icon: UserMultipleIcon, exact: false },
     ],
   },

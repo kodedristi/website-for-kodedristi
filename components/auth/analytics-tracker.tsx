@@ -22,7 +22,7 @@ function readCookie(name: string): string | null {
 }
 
 /** The browser's stable id: created once, kept in localStorage and a cookie. */
-function visitorId(): string {
+export function visitorId(): string {
   try {
     let id = localStorage.getItem(VISITOR_KEY) ?? readCookie(VISITOR_KEY);
     if (!id) id = randomId();

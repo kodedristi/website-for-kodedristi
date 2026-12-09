@@ -74,6 +74,27 @@ CREATE TABLE IF NOT EXISTS content_items (
   UNIQUE (type, slug)
 );
 
+-- Reader engagement on blog articles. A like is one row per (article, browser);
+-- a comment is held as 'pending' until an admin approves it.
+CREATE TABLE IF NOT EXISTS article_likes (
+  slug text NOT NULL,
+  visitor_id text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (slug, visitor_id)
+);
+
+CREATE TABLE IF NOT EXISTS article_comments (
+  id bigserial PRIMARY KEY,
+  slug text NOT NULL,
+  name text NOT NULL,
+  body text NOT NULL,
+  status text NOT NULL DEFAULT 'pending',
+  ip_hash text,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_article_comments_slug ON article_comments (slug, status, created_at);
+CREATE INDEX IF NOT EXISTS idx_article_comments_ip ON article_comments (ip_hash, created_at);
+
 CREATE TABLE IF NOT EXISTS media_assets (
   id bigserial PRIMARY KEY,
   filename text NOT NULL,
