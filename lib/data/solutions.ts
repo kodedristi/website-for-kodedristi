@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Smartphone, Layers, Workflow, Wrench, Cloud, ShieldCheck, Globe, Search, Palette, Frame, Megaphone } from "lucide-react";
+import { Smartphone, Layers, Workflow, Wrench, Cloud, ShieldCheck, Globe, Palette, Frame, Megaphone } from "lucide-react";
 
 export type Solution = {
   slug: string;
@@ -14,6 +14,12 @@ export type Solution = {
   tags: string[];
   proof: string;
 };
+
+/**
+ * Slugs that are no longer listed as solutions, even if a database row for
+ * them is still published. SEO has its own page, /seo-services-nepal.
+ */
+export const RETIRED_SOLUTION_SLUGS = new Set(["seo"]);
 
 export const solutions: Solution[] = [
   {
@@ -155,26 +161,6 @@ export const solutions: Solution[] = [
     timeline: "1 – 4 weeks",
     tags: ["Domains", "Hosting", "SSL", "Monitoring"],
     proof: "Managed hosting keeping client sites and apps online with 99.9% uptime.",
-  },
-  {
-    slug: "seo",
-    name: "SEO",
-    tagline: "Search optimisation that moves your site up the rankings and keeps it there.",
-    icon: Search,
-    accent: "green",
-    problem:
-      "Great websites go unnoticed when they don't appear in search results — losing organic traffic and leads to competitors.",
-    approach:
-      "We audit your site, fix technical SEO, and build content and link strategies that grow rankings and organic traffic over time.",
-    deliverables: [
-      "Technical SEO audit",
-      "On-page optimisation",
-      "Content & keyword strategy",
-      "Monthly performance reports",
-    ],
-    timeline: "Ongoing / 8+ weeks",
-    tags: ["SEO", "Content", "Analytics", "Rankings"],
-    proof: "Search visibility improvements driving sustained organic growth for partner businesses.",
   },
   {
     slug: "graphic-design",

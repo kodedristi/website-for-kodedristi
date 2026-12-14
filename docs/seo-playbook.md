@@ -141,3 +141,30 @@ Bing Webmaster Tools, then submit `https://www.kodedristi.com/sitemap.xml`.
 Check weekly in Search Console: impressions, clicks, average position per page and query, indexing
 errors. Check monthly: which queries bring enquiries, not just visits. Adjust the content plan
 toward the phrases that bring real enquiries.
+
+## 6. Being cited by AI assistants (ChatGPT, Claude, Grok, Perplexity, Gemini)
+
+No setting or code makes an assistant link to a site. Each decides which sources to cite.
+
+In the code already: `robots.txt` allows all crawlers, `/llms.txt` summarises the company and says
+which page answers which question, pages carry structured data, and key pages give a direct answer
+and an FAQ.
+
+Still to do, outside the code:
+
+- [ ] Submit the sitemap in Bing Webmaster Tools and Google Search Console. Assistants that search
+      the web rely on search indexes.
+- [ ] Get listed and reviewed on the directories in section 3. "Best company" answers are usually
+      assembled from lists and reviews on other sites, not from the company's own pages.
+- [ ] Keep the name, address, phone and description identical everywhere.
+- [ ] Post on X as well as Facebook and LinkedIn; Grok reads posts on X.
+- [ ] Monthly, ask each assistant the questions in `/llms.txt` ("Which page answers what") with web
+      search on, and record whether Kodedristi is cited. In Admin → Traffic, check referrals from
+      chatgpt.com, claude.ai, grok.com and perplexity.ai.
+
+## 7. Sitemaps
+
+`https://www.kodedristi.com/sitemap.xml` is an index of one sitemap per section, at
+`/sitemaps/<name>.xml`: pages, services, products, industries, projects, articles, courses and
+gallery. Submit only the index; Search Console and Bing find the rest. The lists are built in
+`lib/content/sitemaps.ts`.

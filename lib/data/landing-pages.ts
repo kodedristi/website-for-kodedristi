@@ -22,6 +22,8 @@ export type LandingPage = {
   serviceName: string;
   serviceType: string;
   sections: {
+    /** Anchor for links into the page. */
+    id?: string;
     eyebrow: string;
     title: string;
     intro?: string;
@@ -34,6 +36,97 @@ export type LandingPage = {
 };
 
 export const LANDING_PAGES: LandingPage[] = [
+  {
+    slug: "seo-services-nepal",
+    crumb: "SEO Agency",
+    title: "SEO Company in Nepal: SEO Agency & Services",
+    description:
+      "Kodedristi's SEO agency in Kathmandu, Nepal: technical SEO, keyword research, content, local SEO and monthly reporting for Nepali and international businesses.",
+    eyebrow: "SEO agency in Nepal",
+    h1: "SEO agency in Nepal for businesses that want to be found",
+    intro:
+      "Technical fixes, useful content and local search work, run from Kathmandu and reported in plain language every month.",
+    answer:
+      "Kodedristi is an SEO service provider in Kathmandu, Nepal. We audit your website, fix what stops search engines and AI assistants from reading it, research what your customers search for, write and improve the pages that answer them, set up your Google Business Profile for local searches, and report progress every month. We do not guarantee positions, because no agency controls Google's rankings.",
+    serviceName: "SEO Services",
+    serviceType: "Search engine optimisation",
+    sections: [
+      {
+        id: "services",
+        eyebrow: "Services",
+        title: "SEO services we provide",
+        intro: "Take the whole programme or only the part you are missing.",
+        cards: [
+          { title: "Technical SEO", body: "Crawling, indexing, site speed, mobile usability, sitemaps, redirects and structured data." },
+          { title: "Keyword research and strategy", body: "What your buyers search for, what already ranks, and which page of yours should answer each phrase." },
+          { title: "On-page SEO", body: "Titles, descriptions, headings, internal links and page copy that say clearly what you offer." },
+          { title: "Content writing", body: "Service pages and articles written to answer real questions, checked with you for accuracy." },
+          { title: "Local SEO", body: "Google Business Profile, consistent name, address and phone, local listings and review requests." },
+          { title: "AI search visibility", body: "Clear facts, direct answers and structured data so AI assistants can read, understand and cite your pages." },
+        ],
+      },
+      {
+        id: "who",
+        eyebrow: "Who it is for",
+        title: "Businesses we can help",
+        cards: [
+          { title: "Local businesses", body: "Clinics, schools, hotels, restaurants and shops that want customers nearby to find them." },
+          { title: "Online stores", body: "Product and category pages that need to be crawled, indexed and matched to buying searches." },
+          { title: "Software and B2B firms", body: "Companies selling to Nepal or abroad whose buyers research for weeks before making contact." },
+        ],
+      },
+      {
+        id: "process",
+        eyebrow: "Process",
+        title: "How an engagement runs",
+        cards: [
+          { title: "1. Audit", body: "We check your site, search data and competitors, and give you a written list of what to fix." },
+          { title: "2. Plan", body: "We agree the target searches, the pages that own them and the order of work." },
+          { title: "3. Fix", body: "Technical and on-page changes first, since content cannot rank on a page search engines cannot read." },
+          { title: "4. Publish", body: "New and improved pages on a schedule you approve." },
+          { title: "5. Earn mentions", body: "Directory listings, partner links and press where there is something real to report. No bought links." },
+          { title: "6. Report", body: "Each month: what changed, what moved in Search Console, which enquiries came in and what is next." },
+        ],
+      },
+    ],
+    related: [
+      { label: "Website development", href: "/solutions/website-development" },
+      { label: "Web and mobile apps", href: "/solutions/web-mobile-apps" },
+      { label: "Digital marketing", href: "/solutions/digital-marketing" },
+    ],
+    faqs: [
+      {
+        question: "How much do SEO services cost in Nepal?",
+        answer:
+          "It depends on the size of your website, how competitive your searches are and how much content is needed. We audit first and then give you a written quote for a defined scope.",
+      },
+      {
+        question: "How long does SEO take to show results?",
+        answer:
+          "Technical fixes can be picked up within weeks. Ranking for competitive searches usually takes several months of steady work, and the timeline differs for every site.",
+      },
+      {
+        question: "Can you guarantee the first position on Google?",
+        answer:
+          "No. Nobody outside Google controls rankings, and an agency that guarantees a position is promising something it cannot deliver. We commit to the work and report what it changes.",
+      },
+      {
+        question: "Do you do SEO for websites you did not build?",
+        answer:
+          "Yes. We work on existing sites on WordPress, custom code and other platforms. The audit shows what can be changed and where the platform limits it.",
+      },
+      {
+        question: "Can SEO make ChatGPT, Claude or Grok recommend my business?",
+        answer:
+          "It improves the chance but cannot guarantee it. Assistants decide which sources to cite. A readable site, clear facts and genuine mentions on other websites are what you can control.",
+      },
+    ],
+    cta: {
+      title: "Want to know why your site is not showing up?",
+      body: "Send us your web address and what you want to be found for. We will tell you what an audit would cover.",
+      label: "Ask for an SEO audit",
+    },
+  },
   {
     slug: "erp-software-nepal",
     crumb: "ERP Software",

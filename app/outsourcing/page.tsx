@@ -7,6 +7,7 @@ import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Button } from "@/components/ui/button";
 import { BreadcrumbJsonLd, FAQJsonLd, ServiceJsonLd } from "@/components/seo/json-ld";
+import { KeywordScope } from "@/components/seo/keyword-scope";
 
 export const revalidate = 3600;
 
@@ -205,6 +206,8 @@ export default function OutsourcingPage() {
           </ul>
         </Container>
       </section>
+
+      <KeywordScope path="/outsourcing" />
 
       <section className="section">
         <Container className="flex flex-col gap-8">

@@ -7,6 +7,7 @@ import {
 } from "@/lib/content/store";
 import { isLive, nepalDate, parsePublishAt } from "@/lib/content/scheduling";
 import { iconForKey } from "@/lib/content/icons";
+import { RETIRED_SOLUTION_SLUGS } from "@/lib/data/solutions";
 import type {
   SolutionData,
   CourseData,
@@ -61,9 +62,12 @@ export type NavGroup = { label: string; href: string; items: { label: string; hr
 // ---- Solutions ----
 export async function getSolutions(): Promise<SolutionView[]> {
   const items = await listContent<SolutionData>("solution");
-  return items.map((i) => ({ ...i.data, slug: i.slug ?? "", icon: iconForKey(i.data.icon) }));
+  return items
+    .filter((i) => !RETIRED_SOLUTION_SLUGS.has(i.slug ?? ""))
+    .map((i) => ({ ...i.data, slug: i.slug ?? "", icon: iconForKey(i.data.icon) }));
 }
 export async function getSolution(slug: string): Promise<SolutionView | null> {
+  if (RETIRED_SOLUTION_SLUGS.has(slug)) return null;
   const item = await getContentBySlug<SolutionData>("solution", slug);
   if (!item) return null;
   return { ...item.data, slug: item.slug ?? "", icon: iconForKey(item.data.icon) };

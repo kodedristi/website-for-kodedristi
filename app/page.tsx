@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SectionRenderer } from "@/components/section-renderer";
 import { OrganizationJsonLd, WebSiteJsonLd } from "@/components/seo/json-ld";
 import { buildPageMetadata } from "@/lib/content/seo";
+import { KeywordScope } from "@/components/seo/keyword-scope";
 
 export const revalidate = 3600;
 
@@ -25,6 +26,7 @@ export default async function Home() {
       <OrganizationJsonLd />
       <WebSiteJsonLd />
       <SectionRenderer />
+      <KeywordScope path="/" />
     </>
   );
 }

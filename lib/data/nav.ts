@@ -22,7 +22,6 @@ export const navGroups: NavGroup[] = [
       { label: "Cloud", href: "/solutions/cloud", description: "Architecture, migration and cost control." },
       { label: "DevOps & Security", href: "/solutions/devops-security", description: "Ship faster, safer, with less downtime." },
       { label: "Domain & Hosting", href: "/solutions/domain-hosting", description: "Reliable domains, hosting and infrastructure." },
-      { label: "SEO", href: "/solutions/seo", description: "Search optimisation that builds organic traffic." },
       { label: "Graphic Design", href: "/solutions/graphic-design", description: "Brand identity, creatives and print assets." },
       { label: "UI/UX Design", href: "/solutions/ui-ux-design", description: "Interfaces users find intuitive and enjoyable." },
       { label: "Digital Marketing", href: "/solutions/digital-marketing", description: "Campaigns and strategy that drive results." },
@@ -60,6 +59,16 @@ export const navGroups: NavGroup[] = [
       { label: "Industries", href: "/industries", description: "Software for fintech, healthcare, education and more." },
       { label: "Digital Transformation", href: "/digital-transformation-nepal", description: "Replace manual processes with software." },
       { label: "Solutions", href: "/solutions", description: "The delivery tracks behind the work." },
+    ],
+  },
+  {
+    label: "SEO",
+    href: "/seo-services-nepal",
+    items: [
+      { label: "SEO Agency in Nepal", href: "/seo-services-nepal", description: "Our search optimisation service." },
+      { label: "SEO Services", href: "/seo-services-nepal#services", description: "Technical, content and local SEO." },
+      { label: "How We Work", href: "/seo-services-nepal#process", description: "From audit to monthly report." },
+      { label: "SEO Questions", href: "/seo-services-nepal#faq", description: "Cost, timelines and guarantees." },
     ],
   },
   {

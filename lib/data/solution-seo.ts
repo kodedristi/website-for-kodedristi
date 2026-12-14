@@ -52,11 +52,6 @@ export const SOLUTION_SEO: Record<string, { title: string; description: string }
     description:
       "Reliable domain registration, web hosting and infrastructure for businesses in Nepal, managed by Kodedristi.",
   },
-  seo: {
-    title: "SEO Services in Nepal",
-    description:
-      "Search engine optimisation that builds organic traffic: technical SEO, content and local SEO from Kodedristi Software.",
-  },
   "ui-ux-design": {
     title: "UI/UX Design Services in Nepal",
     description:

@@ -128,3 +128,14 @@ were not targeted.
 **Next, in order:** MVP in software development (startups); agile methodology; a school
 management page only if a real product exists; the articles in section 5.
 ok
+
+## 8. 32 keywords per page (2026-12-14)
+
+`lib/data/keywords.ts` holds exactly 32 phrases for each of the main pages. All go into the
+`keywords` meta tag (which replaces the short list in section 2); service, product, industry,
+landing, outsourcing, SEO and home pages also show 24 of them on the page. These are chosen from
+the business's services, not from measured search volume: check them against Keyword Planner and
+Search Console and swap out the ones nobody searches.
+
+SEO is no longer a solution. It has its own page and menu, `/seo-services-nepal`, and
+`/solutions/seo` redirects there.

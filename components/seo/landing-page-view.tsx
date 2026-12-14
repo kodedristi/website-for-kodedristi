@@ -8,6 +8,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { Button } from "@/components/ui/button";
 import { BreadcrumbJsonLd, FAQJsonLd, ServiceJsonLd } from "@/components/seo/json-ld";
 import { QuickAnswer } from "@/components/seo/quick-answer";
+import { KeywordScope } from "@/components/seo/keyword-scope";
 
 /** Renders one entry of `LANDING_PAGES`: hero, direct answer, content
  *  sections, internal links, FAQ and a closing call to action. */
@@ -33,7 +34,11 @@ export function LandingPageView({ page }: { page: LandingPage }) {
       <QuickAnswer>{page.answer}</QuickAnswer>
 
       {page.sections.map((section, i) => (
-        <section key={section.title} className={i % 2 === 1 ? "section bg-background-secondary" : "section"}>
+        <section
+          key={section.title}
+          id={section.id}
+          className={i % 2 === 1 ? "section scroll-mt-24 bg-background-secondary" : "section scroll-mt-24"}
+        >
           <Container className="flex flex-col gap-8">
             <SectionHeading eyebrow={section.eyebrow} title={section.title} description={section.intro} />
             <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
@@ -47,6 +52,8 @@ export function LandingPageView({ page }: { page: LandingPage }) {
           </Container>
         </section>
       ))}
+
+      <KeywordScope path={path} />
 
       <section className="section">
         <Container className="flex flex-col gap-8">
@@ -66,7 +73,7 @@ export function LandingPageView({ page }: { page: LandingPage }) {
         </Container>
       </section>
 
-      <section className="section bg-background-secondary">
+      <section id="faq" className="section scroll-mt-24 bg-background-secondary">
         <Container className="flex flex-col gap-8">
           <SectionHeading eyebrow="FAQ" eyebrowTone="green" title="Common questions" />
           <div className="flex flex-col gap-3">

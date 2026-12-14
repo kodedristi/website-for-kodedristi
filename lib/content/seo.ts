@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getPageSeo } from "@/lib/content/resolvers";
+import { keywordsFor } from "@/lib/data/keywords";
 
 /**
  * Canonical origin for every absolute URL the site emits — metadata base,
@@ -89,6 +90,7 @@ export async function buildPageMetadata(
   const metadata: Metadata = {
     title: defaults.absoluteTitle ? { absolute: title } : title,
     description,
+    ...(keywordsFor(defaults.path) ? { keywords: keywordsFor(defaults.path) } : {}),
     alternates: pageAlternates(canonical),
     openGraph: {
       title: pick(seo?.ogTitle) ?? title,
@@ -161,6 +163,8 @@ export function buildDetailMetadata(opts: {
   return {
     title: opts.title,
     description: opts.description,
+    // Left out when the page has no set, so it inherits the site-wide list.
+    ...(keywordsFor(opts.path) ? { keywords: keywordsFor(opts.path) } : {}),
     alternates: pageAlternates(opts.path),
     openGraph: {
       title: opts.title,
