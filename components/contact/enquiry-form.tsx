@@ -185,6 +185,7 @@ export function EnquiryForm({
                     {s.name}
                   </option>
                 ))}
+                <option value="SEO">SEO</option>
               </select>
             </Field>
             <Field label="Budget range" htmlFor="budget">

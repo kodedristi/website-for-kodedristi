@@ -10,6 +10,7 @@ import { AnalyticsTracker } from "@/components/auth/analytics-tracker";
 import { GoogleAnalytics } from "@/components/auth/google-analytics";
 import { CookieConsent } from "@/components/auth/cookie-consent";
 import { navGroups } from "@/lib/data/nav";
+import { keywordsFor } from "@/lib/data/keywords";
 import { getSolutions } from "@/lib/content/resolvers";
 import { SITE_URL } from "@/lib/content/seo";
 
@@ -32,30 +33,8 @@ export const metadata: Metadata = {
   verification: {
     other: { "msvalidate.01": "EB3F1A1B00724AE35FB9BE40BE47DADD" },
   },
-  // Google ignores this tag; kept short for other engines. The real targeting
-  // lives in each page's title, H1 and copy (see docs/seo-keyword-map.md).
-  keywords: [
-    "IT company in Nepal",
-    "best IT company in Nepal",
-    "IT company in Kathmandu",
-    "software company Nepal",
-    "software development company Nepal",
-    "software company Kathmandu",
-    "IT company Kathmandu",
-    "custom software development Nepal",
-    "web development company Nepal",
-    "mobile app development company Nepal",
-    "ERP software Nepal",
-    "CRM software Nepal",
-    "HR payroll software Nepal",
-    "inventory management software Nepal",
-    "billing software Nepal",
-    "accounting software Nepal",
-    "AI development company Nepal",
-    "digital transformation Nepal",
-    "software outsourcing Nepal",
-    "Kodedristi",
-  ],
+  // The homepage's list, inherited by any page without its own set.
+  keywords: keywordsFor("/"),
   openGraph: {
     title: "Kodedristi Software — Software Delivery, AI & Courses",
     description:

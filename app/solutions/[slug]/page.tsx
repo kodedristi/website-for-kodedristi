@@ -13,6 +13,7 @@ import { QuickAnswer } from "@/components/seo/quick-answer";
 import { AnswerFaq } from "@/components/seo/answer-faq";
 import { solutionAnswers } from "@/lib/content/answers";
 import { SOLUTION_SEO } from "@/lib/data/solution-seo";
+import { KeywordScope } from "@/components/seo/keyword-scope";
 
 export const revalidate = 3600;
 
@@ -148,6 +149,8 @@ export default async function SolutionDetailPage({
           </aside>
         </Container>
       </section>
+
+      <KeywordScope path={`/solutions/${solution.slug}`} />
 
       <AnswerFaq title={`${solution.name}: common questions`} items={faqs} />
     </>

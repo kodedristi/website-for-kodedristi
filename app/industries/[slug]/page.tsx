@@ -9,6 +9,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { ProjectCard } from "@/components/ui/project-card";
 import { QuickAnswer } from "@/components/seo/quick-answer";
 import { AnswerFaq } from "@/components/seo/answer-faq";
+import { KeywordScope } from "@/components/seo/keyword-scope";
 import { BreadcrumbJsonLd, ServiceJsonLd } from "@/components/seo/json-ld";
 import { getProjects, getSolutions } from "@/lib/content/resolvers";
 import { buildDetailMetadata, SITE_URL } from "@/lib/content/seo";
@@ -137,6 +138,8 @@ export default async function IndustryPage({
           </Container>
         </section>
       )}
+
+      <KeywordScope path={path} />
 
       <AnswerFaq title={`${industry.name} software: common questions`} items={industry.faqs} />
     </>

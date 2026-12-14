@@ -70,6 +70,7 @@ export async function OrganizationJsonLd() {
           "Software outsourcing",
           "White-label software development",
           "UI/UX design",
+          "Search engine optimisation (SEO)",
           "Cloud and DevOps",
           "IT training",
         ],

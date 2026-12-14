@@ -31,7 +31,10 @@ const nextConfig: NextConfig = {
      already out by the time the page runs and the "redirect" becomes a
      client-side one that search engines do not treat as a move. */
   async redirects() {
-    return [{ source: "/blog", destination: "/insights", permanent: true }];
+    return [
+      { source: "/blog", destination: "/insights", permanent: true },
+      { source: "/solutions/seo", destination: "/seo-services-nepal", permanent: true },
+    ];
   },
 
   /* Headers for caching and performance */

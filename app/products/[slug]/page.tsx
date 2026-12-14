@@ -12,6 +12,7 @@ import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { QuickAnswer } from "@/components/seo/quick-answer";
 import { AnswerFaq } from "@/components/seo/answer-faq";
 import { productAnswers } from "@/lib/content/answers";
+import { KeywordScope } from "@/components/seo/keyword-scope";
 
 export const revalidate = 3600;
 
@@ -140,6 +141,8 @@ export default async function ProductDetailPage({
           </aside>
         </Container>
       </section>
+
+      <KeywordScope path={`/products/${product.slug}`} />
 
       <AnswerFaq title={`${product.name}: common questions`} items={faqs} />
     </>

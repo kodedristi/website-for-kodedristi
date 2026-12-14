@@ -1582,6 +1582,7 @@ export const SEO_PAGES: { slug: string; pageName: string; path: string }[] = [
   { slug: "products", pageName: "Products", path: "/products" },
   { slug: "projects", pageName: "Projects", path: "/projects" },
   { slug: "outsourcing", pageName: "Outsourcing & White Label", path: "/outsourcing" },
+  { slug: "seo-services-nepal", pageName: "SEO Agency", path: "/seo-services-nepal" },
   { slug: "erp-software-nepal", pageName: "ERP Software", path: "/erp-software-nepal" },
   { slug: "crm-software-nepal", pageName: "CRM Software", path: "/crm-software-nepal" },
   { slug: "hr-payroll-software-nepal", pageName: "HR & Payroll Software", path: "/hr-payroll-software-nepal" },
